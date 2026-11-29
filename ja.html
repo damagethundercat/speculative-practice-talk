@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>思弁的実践 — 慣性を破る</title>
+<link rel="alternate" hreflang="ko" href="./">
+<meta name="description" content="思弁的実践サークル、最初の集まりの発表（日本語版）。">
+<meta property="og:title" content="思弁的実践 — 慣性を破る">
+<meta property="og:description" content="もし今と違っていたら？ 未来を予測する最善の方法は、それを発明することだ。">
+<meta name="theme-color" content="#fefefe">
+<link rel="icon" href="assets/orb.webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+JP+N&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* 日本語版: 見出しは WDXL Lubrifont JP N、本文は Zen Kaku Gothic New */
+  :root {
+    --display: "WDXL Lubrifont JP N", "Zen Kaku Gothic New", sans-serif;
+    --text: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+    --mono: "IBM Plex Mono", "Zen Kaku Gothic New", ui-monospace, monospace;
+  }
+  /* 韓国語用の keep-all のままだと日本語は改行できないので、文節単位で折り返す */
+  body { word-break: normal; word-break: auto-phrase; line-break: strict; font-feature-settings: "palt"; letter-spacing: .03em; }
+  .wf-inactive .big, .wf-inactive .kicker { font-weight: 400; letter-spacing: -.015em; }
+  .lang > [lang="ko"] { font-family: "agahnsangsoo2012", "AGahnsangsoo2012 B", "Pretendard Variable", Pretendard, sans-serif; }
+</style>
+<script>
+  /* 안상수2012 — Adobe Fonts 키트. 키트에 등록된 도메인에서만 불러와집니다. 실패하면 Pretendard로 대체. */
+  (function(d){var config={kitId:'hkg1ren',scriptTimeout:3000,async:true},h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,'')+' wf-inactive';},config.scriptTimeout),tk=d.createElement('script'),f=false,s=d.getElementsByTagName('script')[0],a;h.className+=' wf-loading';tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!='complete'&&a!='loaded')return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)})(document);
+</script>
+</head>
+<body>
+
+<!-- 진행 표시: Now에서 Preferable Future까지 -->
+<a class="lang-switch" href="./" hreflang="ko" lang="ko">한국어</a>
+
+<nav class="rail" aria-label="セクション移動">
+  <span class="rail__now">Now</span>
+  <ol class="rail__list"></ol>
+  <span class="rail__future">Preferable<br>Future</span>
+</nav>
+
+<main>
+
+<!-- 00 · 포스터 -->
+<section class="hero" id="poster" data-label="思弁的実践">
+  <div class="stage" role="img" aria-label="思弁的実践、慣性を破る">
+    <img class="title-blur" src="assets/title-blur.webp" alt="">
+    <img class="title" src="assets/title.webp" alt="">
+    <div class="group">
+      <img class="haze"  src="assets/haze.webp" alt="">
+      <img class="cone"  src="assets/cone.webp" alt="">
+      <!-- 미래의 원 안으로 이어지는 빛줄기: PSD에는 없고 모션 포스터(poster-v4) 코드에만 있는 레이어.
+           최종 export(P1.png)가 그 코드 렌더라서, 같은 코드에서 원뿔 박스(3689×3727) 크기로 뽑아 스캔 텍스처까지 입혔습니다 -->
+      <img class="beam"  src="assets/beam.webp" alt="">
+      <img class="orb o1" src="assets/orb.webp" alt="">
+      <img class="orb o2" src="assets/orb.webp" alt="">
+      <img class="orb o3" src="assets/orb.webp" alt="">
+      <img class="arc"   src="assets/arc.webp" alt="">
+      <img class="lbl-now"  src="assets/label-now.webp" alt="">
+      <img class="lbl-time" src="assets/label-time.webp" alt="">
+      <img class="gw-blur" src="assets/gwanseong-blur.webp" alt="">
+      <img class="gw"    src="assets/gwanseong.webp" alt="">
+    </div>
+  </div>
+  <!-- スマホで開く -->
+  <img class="qr" src="assets/qr-ja.svg" alt="このページのQRコード">
+</section>
+
+<!-- 01 · 여러분의 질문: 신청서에 적어주신 질문 (이름 없이) -->
+<section class="sec" id="voices" data-label="みなさんの問い">
+  <img class="deco deco--pale deco--right" src="assets/cone-pale.webp" alt="" loading="lazy">
+  <div class="wrap wrap--wide">
+    <h2 class="kicker"><i></i>みなさんの問い</h2>
+    <ul class="chips chips--lg">
+      <li>建築設計は、なぜいくつものソフトを行き来しながらしなければならないのか？</li>
+      <li>必要なものは、必ず新しく買わなければならないのか？</li>
+      <li>文字の並びや人と人との距離は、なぜ今のかたちになったのか？</li>
+      <li>人ではない存在の視点から見ると、社会はどう見えるだろう？</li>
+      <li>存在しないけれど、どこかにいそうな生命はどんな姿だろう？</li>
+      <li>音楽は、必ず今のやり方でつくらなければならないのか？</li>
+      <li>哲学の概念を、かたちとして計算してみることはできるだろうか？</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 02 · 사변 -->
+<section class="sec" id="speculate" data-label="思弁">
+  <img class="deco deco--pale" src="assets/cone-pale.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="kicker"><i></i>思弁</h2>
+    <p class="big">もし今と<br>違っていたら？</p>
+    <p class="body">目の前に与えられたものを当たり前として受け入れるのではなく、その裏にある前提と別の可能性を考えてみること。スペキュラティブ・デザインは、慣れ親しんできた秩序や慣習を疑い、新しい可能性を想像する方法論です。</p>
+  </div>
+</section>
+
+<!-- 03 · 미래의 원뿔 -->
+<section class="sec" id="cone" data-label="未来のコーン">
+  <div class="wrap wrap--wide">
+    <h2 class="kicker"><i></i>未来のコーン</h2>
+    <p class="big big--m">慣性のままに流れる<br>未来から抜け出す</p>
+    <div class="diagram">
+      <svg id="futures" viewBox="0 0 1000 660" role="img" aria-label="未来のコーン：今から始まり、可能な未来、もっともらしい未来、起こりそうな未来へと広がり、望ましい未来がその間にまたがっている"></svg>
+    </div>
+    <div class="cols">
+      <p class="body">放っておけば、技術も創作の環境も、いつも一番内側の「起こりそうな未来」へと収束していきます。</p>
+      <p class="body">スペキュラティブ・デザインが目指すのは、その外側にある<b class="blue">望ましい（Preferable）</b>未来です。その未来は、いったい<em>誰にとって</em>望ましいのか？</p>
+    </div>
+    <p class="cite">未来学者スチュアート・キャンディ（Stuart Candy）の「未来のコーン」を、ダン &amp; レイビーが描き直したダイアグラム。ポスターのコーンもここから来ています。</p>
+  </div>
+</section>
+
+<!-- 04 · 발명 -->
+<section class="sec" id="invent" data-label="発明">
+  <img class="deco deco--dots" src="assets/cone-blue-dots.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="kicker"><i></i>予測ではなく発明</h2>
+    <figure class="quote quote--hero">
+      <blockquote lang="en">“The best way to predict the future is to invent it.”</blockquote>
+      <p class="ko" lang="ja">「未来を予測する最善の方法は、<br>それを発明することだ。」</p>
+      <figcaption>Alan Kay · GUIとオブジェクト指向プログラミングの先駆者 · 2003年 チューリング賞</figcaption>
+    </figure>
+    <p class="body">頭の中の思弁を、実際に動く何かとして自分の手で発明してみること。それが、この会の名前が<b class="blue">「思弁的実践」</b>である理由です。</p>
+  </div>
+</section>
+
+<!-- 05 · 지금 -->
+<section class="sec" id="today" data-label="いま">
+  <img class="deco deco--pale deco--right" src="assets/cone-pale.webp" alt="" loading="lazy">
+  <div class="wrap wrap--wide">
+    <h2 class="kicker"><i></i>いま</h2>
+    <!-- カルパシーの English が 한국어、日本語 に切り替わります（main.js の langs） -->
+    <p class="big big--m">いちばんホットな<br>プログラミング言語は<br><span class="lang blue"><span lang="en">English</span><span lang="ko">한국어</span><span lang="ja" class="on">日本語</span></span>です。</p>
+    <p class="body">つくり手が自分の手で築ける未来を、LLMと一緒に設計してみます。</p>
+    <p class="body">いまご覧のこのページとポスターも、AIと対話しながら自分たちでつくりました。</p>
+    <p class="cite">“The hottest new programming language is English.” — Andrej Karpathy, 2023</p>
+  </div>
+</section>
+
+<!-- 06 · 4주 -->
+<section class="sec" id="weeks" data-label="これからの4週間">
+  <div class="wrap wrap--wide">
+    <h2 class="kicker"><i></i>これからの4週間</h2>
+    <p class="big">慣性を破る</p>
+    <ol class="rules">
+      <li><span>01</span><p>見慣れて素通りしてきた道具やルールに<b>「なぜ？」</b>をつけてみます。</p></li>
+      <li><span>02</span><p>なめらかな完成品より、粗くても<b>動く仮説</b>を出します。</p></li>
+      <li><span>03</span><p>つくった過程もコードも、プロンプトまで<b>すべて公開</b>します。</p></li>
+      <li><span>04</span><p>お互いの作品に遠慮なく<b>イシューを立て、フォーク</b>します。</p></li>
+    </ol>
+    <ul class="schedule">
+      <li><span>1週目</span>11/29 日</li>
+      <li><span>2週目</span>12/6 日</li>
+      <li><span>3週目</span>12/13 日</li>
+      <li><span>4週目</span>12/20 日</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 · Preferable Future -->
+<section class="sec sec--future" id="future" data-label="Preferable Future">
+  <img class="deco deco--future" src="assets/cone-blue.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="kicker kicker--light"><i></i>Preferable Future</h2>
+    <p class="big">それぞれの最初の<br>思弁を始めましょう。</p>
+    <p class="body">このページのソースコードと素材も、すべて公開しています。</p>
+    <p class="actions">
+      <a class="btn" href="https://github.com/damagethundercat/speculative-practice-talk">ソースを見る ↗</a>
+      <a class="btn btn--ghost" href="https://github.com/damagethundercat/speculative-practice-talk/fork">フォークする ↗</a>
+    </p>
+    <p class="colophon">思弁的実践 · <span lang="ko">동아리장 현 · 김용규</span><br>Claude Codeと対話しながらつくりました · WDXL Lubrifont JP N, Zen Kaku Gothic New, IBM Plex Mono</p>
+  </div>
+</section>
+
+</main>
+<script src="main.js"></script>
+</body>
+</html>

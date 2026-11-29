@@ -86,6 +86,7 @@ function animateTo(y) {
   if (Math.abs(dist) < 2) return;
   if (!DURATION) { scrollTo(0, y); return; }
   animating = true;
+  setTimeout(() => { animating = false; }, DURATION + 300);   // rAF가 멈춰도 잠기지 않게
   const t0 = performance.now();
   (function step(now) {
     const t = Math.min(1, (now - t0) / DURATION);
@@ -96,24 +97,31 @@ function animateTo(y) {
 }
 
 function go(dir) {
-  const vh = innerHeight, slack = vh * 0.15;   // 이 정도 넘치는 건 여백으로 보고 바로 다음 섹션으로
-  const tops = sections.map((s) => s.offsetTop);
+  // 지금 화면에 가장 가까운 섹션에서 한 칸 이동 (모든 섹션이 한 화면이라 섹션 안 스크롤은 없음)
   const y = scrollY;
-  let i = 0;
-  tops.forEach((t, k) => { if (t <= y + 4) i = k; });
-  const cur = sections[i], bottom = tops[i] + cur.offsetHeight;
-  if (dir > 0) {
-    if (bottom - (y + vh) > slack) return animateTo(Math.min(y + vh * 0.8, bottom - vh));
-    if (i + 1 < sections.length) return animateTo(tops[i + 1]);
-    return animateTo(bottom - vh);
-  }
-  if (y - tops[i] > slack) return animateTo(Math.max(y - vh * 0.8, tops[i]));
-  if (y > tops[i] + 4) return animateTo(tops[i]);
-  if (i > 0) {
-    const prevTop = tops[i - 1], prevH = sections[i - 1].offsetHeight;
-    return animateTo(prevH - vh > slack ? prevTop + prevH - vh : prevTop);   // 긴 섹션은 끝부분으로 돌아감
-  }
+  let i = 0, best = Infinity;
+  sections.forEach((s, k) => { const d = Math.abs(s.offsetTop - y); if (d < best) { best = d; i = k; } });
+  const j = Math.max(0, Math.min(sections.length - 1, i + dir));
+  animateTo(sections[j].offsetTop);
 }
+
+/* ── 한 화면에 맞추기: 내용이 화면보다 크면 그 섹션 내용만 비율대로 줄임 ── */
+function fit() {
+  sections.forEach((s) => {
+    const w = s.querySelector('.wrap');
+    if (!w) return;
+    w.style.zoom = '';
+    const cs = getComputedStyle(s);
+    const room = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const need = w.offsetHeight;
+    if (need > room) w.style.zoom = Math.max(0.55, room / need).toFixed(3);
+  });
+}
+fit();
+addEventListener('load', fit);
+document.fonts && document.fonts.ready.then(fit);
+let fitTimer;
+addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { fit(); go(0); }, 150); });
 
 // 휠 · 트랙패드
 let acc = 0;
@@ -169,6 +177,37 @@ addEventListener('keydown', (e) => {
     document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
   }
 });
+
+/* ── 지금: 카파시의 English가 한국어, 日本語로 (참가자 중 한 분이 일본에서 오셨습니다) ── */
+(function langs() {
+  const box = document.querySelector('.lang');
+  if (!box) return;
+  const items = [...box.children];
+  let cur = items.findIndex((s) => s.classList.contains('on'));
+  const size = () => { box.style.width = items[cur].offsetWidth + 'px'; };
+  const show = (k) => {
+    if (k === cur) return;
+    items[cur].classList.remove('on'); items[cur].classList.add('out');
+    const prev = items[cur];
+    setTimeout(() => prev.classList.remove('out'), 600);
+    cur = k;
+    items[cur].classList.remove('out'); items[cur].classList.add('on');
+    size();
+  };
+  size();
+  document.fonts && document.fonts.ready.then(size);
+  addEventListener('resize', size);
+  if (reduce) return;
+  let timer = null;
+  new IntersectionObserver((es) => {
+    if (es[0].isIntersecting && !timer) {
+      show(0);                                   // 원래 문장(English)에서 시작
+      timer = setInterval(() => show((cur + 1) % items.length), 1800);
+    } else if (!es[0].isIntersecting && timer) {
+      clearInterval(timer); timer = null;
+    }
+  }, { threshold: 0.5 }).observe(box.closest('section'));
+})();
 
 /* ── 미래의 원뿔: 코드로 그리는 다이어그램 ──
    네 원뿔 모두 포스터와 같은 문법: Now 원을 감싸며 뻗어 반투명한 원으로 끝납니다.
@@ -228,10 +267,11 @@ addEventListener('keydown', (e) => {
     </filter>`;
 
   const art = el('g', { filter: 'url(#fc-grain)' });
+  const ja = document.documentElement.lang === 'ja';   // 日本語版(ja.html)
   const rings = [
-    { r: 285, ko: '가능한', en: 'Possible', op: .55 },
-    { r: 205, ko: '그럴듯한', en: 'Plausible', op: .75 },
-    { r: 125, ko: '그렇게 될 것 같은', en: 'Probable', op: 1 },
+    { r: 285, ko: ja ? '可能な' : '가능한', en: 'Possible', op: .55 },
+    { r: 205, ko: ja ? 'もっともらしい' : '그럴듯한', en: 'Plausible', op: .75 },
+    { r: 125, ko: ja ? '起こりそうな' : '그렇게 될 것 같은', en: 'Probable', op: 1 },
   ];
   rings.forEach((g, i) => {
     const c = { ...C, r: g.r };
@@ -249,7 +289,7 @@ addEventListener('keydown', (e) => {
     href: 'assets/cone-blue-dots.webp', width: W, height: H,
     transform: `translate(${now.x} ${now.y}) rotate(${prefAngle - 45}) translate(${-W * 0.123} ${-H * 0.1262})`,
   }, pref);
-  el('text', { x: P.x, y: P.y + 4, 'text-anchor': 'middle', class: 'lab lab-pref' }, pref).textContent = '바람직한';
+  el('text', { x: P.x, y: P.y + 4, 'text-anchor': 'middle', class: 'lab lab-pref' }, pref).textContent = ja ? '望ましい' : '바람직한';
   el('text', { x: P.x, y: P.y + 24, 'text-anchor': 'middle', class: 'lab-en lab-pref-en' }, pref).textContent = 'Preferable';
 
   // 라벨: 각 원의 오른쪽 위 가장자리

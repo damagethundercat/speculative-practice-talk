@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!-- 지금 섹션의 日本語 세 글자만 받아옵니다 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+JP+N&text=%E6%97%A5%E6%9C%AC%E8%AA%9E&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>
   /* 안상수2012 — Adobe Fonts 키트. 키트에 등록된 도메인에서만 불러와집니다. 실패하면 Pretendard로 대체. */
@@ -23,6 +25,8 @@
 <body>
 
 <!-- 진행 표시: Now에서 Preferable Future까지 -->
+<a class="lang-switch" href="ja.html" hreflang="ja" lang="ja">日本語</a>
+
 <nav class="rail" aria-label="섹션 이동">
   <span class="rail__now">Now</span>
   <ol class="rail__list"></ol>
@@ -52,22 +56,24 @@
       <img class="gw"    src="assets/gwanseong.webp" alt="">
     </div>
   </div>
+  <!-- 폰으로 바로 열기 -->
+  <img class="qr" src="assets/qr.svg" alt="이 페이지 주소 QR 코드">
 </section>
 
-<!-- 01 · Now -->
-<section class="sec" id="now" data-label="Now">
-  <div class="wrap">
-    <h2 class="kicker"><i></i>Now</h2>
-    <p class="big">오늘 발표는<br>슬라이드로 하지<br>않겠습니다.</p>
-    <p class="body">지금 손에 든 폰으로 이 주소를 열어두셔도 좋습니다. 제 속도에 맞춰 화면을 넘길 필요도 없고, 궁금하면 소스 코드를 뜯어보셔도 됩니다.</p>
-    <p class="url"><span id="here">damagethundercat.github.io/speculative-practice-talk</span></p>
-
-    <figure class="quote">
-      <blockquote lang="en">“This is for everyone.”</blockquote>
-      <p class="ko">“이것은 모두를 위한 것이다.”</p>
-      <figcaption>Tim Berners-Lee · 월드 와이드 웹 창시자 · 2012 런던 올림픽 개막식</figcaption>
-    </figure>
-    <p class="body">1993년 CERN이 웹 기술을 조건 없이 퍼블릭 도메인으로 풀어버린 덕분에, 지금 우리가 이렇게 링크 하나로 같은 화면을 보고 있습니다.</p>
+<!-- 01 · 여러분의 질문: 신청서에 적어주신 질문 (이름 없이) -->
+<section class="sec" id="voices" data-label="여러분의 질문">
+  <img class="deco deco--pale deco--right" src="assets/cone-pale.webp" alt="" loading="lazy">
+  <div class="wrap wrap--wide">
+    <h2 class="kicker"><i></i>여러분의 질문</h2>
+    <ul class="chips chips--lg">
+      <li>건축설계는 왜 여러 프로그램을 옮겨 다니며 해야 할까?</li>
+      <li>필요한 물건은 꼭 새로 사야 할까?</li>
+      <li>문자의 배열이나 사람 사이의 거리는 왜 지금의 모양이 되었을까?</li>
+      <li>사람이 아닌 존재의 시선으로 보면 사회는 어떻게 보일까?</li>
+      <li>존재하지 않지만 어딘가에 있을 법한 생명은 어떤 모습일까?</li>
+      <li>음악은 꼭 지금의 방식으로 만들어야 할까?</li>
+      <li>철학의 개념을 형태로 계산해 볼 수 있을까?</li>
+    </ul>
   </div>
 </section>
 
@@ -77,16 +83,7 @@
   <div class="wrap">
     <h2 class="kicker"><i></i>사변</h2>
     <p class="big">만약 지금과<br>다르다면?</p>
-    <p class="body">너무 익숙해서 아예 보이지도 않는 전제들을 의식적으로 낯설게 바라보는 일이 <b>사변(思辨)</b>입니다. 이미 굳어버린 관성에 질문을 던져 다른 가능성을 상상하게 만드는 것 역시 디자인의 역할입니다.</p>
-    <ul class="chips">
-      <li>건축설계는 왜 여러 프로그램을 옮겨 다니며 해야 할까?</li>
-      <li>필요한 물건은 꼭 새로 사야 할까?</li>
-      <li>문자의 배열이나 사람 사이의 거리는 왜 지금의 모양이 되었을까?</li>
-      <li>사람이 아닌 존재의 시선으로 보면 사회는 어떻게 보일까?</li>
-      <li>존재하지 않지만 어딘가에 있을 법한 생명은 어떤 모습일까?</li>
-      <li>음악은 꼭 지금의 방식으로 만들어야 할까?</li>
-      <li>철학의 개념을 형태로 계산해 볼 수 있을까?</li>
-    </ul>
+    <p class="body">눈앞에 주어진 것을 당연하게 받아들이기보다, 그 이면의 전제와 다른 가능성을 생각해 보는 것. 사변적 디자인은 익숙하게 받아들여 온 질서와 관습을 의심하고 새로운 가능성을 상상하는 방법론입니다.</p>
   </div>
 </section>
 
@@ -114,50 +111,26 @@
     <figure class="quote quote--hero">
       <blockquote lang="en">“The best way to predict the future is to invent it.”</blockquote>
       <p class="ko">“미래를 예측하는 가장 좋은 방법은<br>그것을 직접 발명하는 것이다.”</p>
-      <figcaption>Alan Kay · GUI와 객체지향 프로그래밍의 선구자 · 1971, Xerox PARC</figcaption>
+      <figcaption>Alan Kay · GUI와 객체지향 프로그래밍의 선구자 · 2003 튜링상</figcaption>
     </figure>
     <p class="body">머릿속의 사변을 실제로 작동하는 무언가로 직접 발명해 보는 것. 이 모임의 이름이 <b class="blue">‘사변적 실천’</b>인 이유입니다.</p>
-    <p class="body">지금 보고 계신 이 페이지와 포스터도 AI와 대화하며 직접 만들었습니다.</p>
   </div>
 </section>
 
-<!-- 05 · 열어두기 -->
-<section class="sec" id="open" data-label="열어두기">
-  <div class="wrap wrap--wide">
-    <h2 class="kicker"><i></i>열어두기</h2>
-    <p class="big big--m">닫힌 도구 대신,<br>들여다볼 수 있는 구조</p>
-    <p class="body">작업하다 마주친 사소한 불편함 하나를 해결하려는 시도면 충분합니다. 그렇게 만든 거친 도구와 레시피를 열어두는 순간, 개인의 실험은 다른 사람의 질문과 이어집니다.</p>
-    <dl class="verbs">
-      <div><dt>Fork <span>포크</span></dt><dd>누군가의 작업과 질문에서 가지를 쳐 나와 내 방식으로 이어가기.</dd></div>
-      <div><dt>Remix <span>리믹스</span></dt><dd>기존의 구조와 코드를 뜯어고치고, 다른 맥락과 섞어 다시 내놓기.</dd></div>
-      <div><dt>Issue <span>이슈</span></dt><dd>빈틈을 짚어내는 건 공격이 아니라, 작업을 더 단단하게 만드는 기여.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- 06 · 지금 -->
+<!-- 05 · 지금 -->
 <section class="sec" id="today" data-label="지금">
   <img class="deco deco--pale deco--right" src="assets/cone-pale.webp" alt="" loading="lazy">
   <div class="wrap wrap--wide">
     <h2 class="kicker"><i></i>지금</h2>
-    <p class="big big--m">가장 뜨거운 프로그래밍 언어는<br><span class="blue">한국어</span>입니다.</p>
-    <div class="quotes2">
-      <figure class="quote">
-        <blockquote lang="en">“The hottest new programming language is English.”</blockquote>
-        <p class="ko">“지금 가장 뜨거운 새 프로그래밍 언어는 영어(자연어)다.”</p>
-        <figcaption>Andrej Karpathy · OpenAI 창립 멤버, 전 Tesla AI 디렉터 · 2023</figcaption>
-      </figure>
-    </div>
-    <p class="body">코딩을 전공하지 않았더라도, 명확한 문제의식과 감각만 있으면 인공지능과 대화하며 내가 상상한 도구를 당장 화면 위로 꺼낼 수 있습니다.</p>
-    <ol class="chain">
-      <li>컴퓨터 화면에서 볼 수 있는 모든 것은 <b>코드</b>로 만들 수 있다.</li>
-      <li>코드로 만들 수 있는 것은 <b>인공지능</b>이 만들 수 있다.</li>
-      <li>인공지능이 만들 수 없는 것은 <b>다음 세대의 인공지능</b>이 만들 것이다.</li>
-    </ol>
+    <!-- 카파시의 English가 한국어, 日本語로 바뀝니다 (main.js의 langs) -->
+    <p class="big big--m">가장 뜨거운 프로그래밍 언어는<br><span class="lang blue"><span lang="en">English</span><span class="on">한국어</span><span lang="ja">日本語</span></span>입니다.</p>
+    <p class="body">창작자가 자신의 손으로 구축할 수 있는 미래를, LLM과 함께 직접 설계해 봅니다.</p>
+    <p class="body">지금 보고 계신 이 페이지와 포스터도 AI와 대화하며 직접 만들었습니다.</p>
+    <p class="cite">“The hottest new programming language is English.” — Andrej Karpathy, 2023</p>
   </div>
 </section>
 
-<!-- 07 · 4주 -->
+<!-- 06 · 4주 -->
 <section class="sec" id="weeks" data-label="앞으로 4주">
   <div class="wrap wrap--wide">
     <h2 class="kicker"><i></i>앞으로 4주</h2>
@@ -177,13 +150,13 @@
   </div>
 </section>
 
-<!-- 08 · Preferable Future -->
+<!-- 07 · Preferable Future -->
 <section class="sec sec--future" id="future" data-label="Preferable Future">
   <img class="deco deco--future" src="assets/cone-blue.webp" alt="" loading="lazy">
   <div class="wrap">
     <h2 class="kicker kicker--light"><i></i>Preferable Future</h2>
-    <p class="big">이 페이지 역시<br>열려 있습니다.</p>
-    <p class="body">소스 코드와 에셋을 모두 공개해 두었습니다. 그대로 포크해서 내 입맛대로 고쳐 쓰셔도 좋습니다. 여기서부터 각자의 첫 번째 사변을 시작해 봅시다.</p>
+    <p class="big">각자의 첫 번째<br>사변을 시작해 봅시다.</p>
+    <p class="body">이 페이지의 소스 코드와 에셋도 모두 공개해 두었습니다.</p>
     <p class="actions">
       <a class="btn" href="https://github.com/damagethundercat/speculative-practice-talk">소스 보기 ↗</a>
       <a class="btn btn--ghost" href="https://github.com/damagethundercat/speculative-practice-talk/fork">포크하기 ↗</a>
