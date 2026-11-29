@@ -1,0 +1,200 @@
+// 사변적 실천 — 관성 깨기
+// 프레임워크 없이, 빌드 없이. 이 파일 하나와 style.css가 전부입니다. 마음껏 뜯어보세요.
+
+document.documentElement.classList.add('js');
+
+const sections = [...document.querySelectorAll('main > section')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── 지금 이 주소 ── */
+const here = document.getElementById('here');
+if (here && location.protocol.startsWith('http')) {
+  here.textContent = (location.host + location.pathname).replace(/\/(index\.html)?$/, '');
+}
+
+/* ── 레일(진행 표시) ── */
+const rail = document.querySelector('.rail');
+const list = rail.querySelector('.rail__list');
+const links = sections.map((s) => {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = '#' + s.id;
+  a.innerHTML = `<span>${s.dataset.label}</span>`;
+  li.append(a);
+  list.append(li);
+  return a;
+});
+const progress = Object.assign(document.createElement('div'), { className: 'progress' });
+document.body.append(progress);
+
+/* ── 등장 ── */
+document.querySelectorAll('.wrap > *').forEach((el, i) => {
+  el.classList.add('reveal');
+  el.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
+});
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+/* ── 스크롤: 현재 섹션, 패럴랙스, 진행 막대 ── */
+const decos = [...document.querySelectorAll('.deco')];
+let current = 0;
+function onScroll() {
+  const vh = innerHeight;
+  let idx = 0;
+  sections.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.5) idx = i; });
+  if (idx !== current || !links[idx].classList.contains('on')) {
+    links.forEach((a, i) => a.classList.toggle('on', i === idx));
+    current = idx;
+  }
+  rail.classList.toggle('hide', idx === 0);
+  const fut = document.getElementById('future').getBoundingClientRect();
+  rail.classList.toggle('light', fut.top < -vh * 0.25);
+  const max = document.documentElement.scrollHeight - vh;
+  progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  if (!reduce) {
+    decos.forEach((d) => {
+      const r = d.parentElement.getBoundingClientRect();
+      const p = (r.top + r.height / 2 - vh / 2) / vh; // -1 … 1
+      d.style.transform = `translateY(${(p * 80).toFixed(1)}px)`;
+    });
+  }
+}
+let ticking = false;
+addEventListener('scroll', () => {
+  if (!ticking) { requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; }
+}, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
+/* ── 발표용 키보드: ↓ / Space / PageDown 다음, ↑ / Shift+Space / PageUp 이전 ── */
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
+  const next = ['ArrowDown', 'PageDown', 'ArrowRight'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
+  const prev = ['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+  if (!next && !prev) return;
+  e.preventDefault();
+  const tops = sections.map((s) => s.getBoundingClientRect().top);
+  // 화면보다 긴 섹션은 섹션 안에서 한 화면씩 먼저 내려갑니다
+  const cur = sections[current].getBoundingClientRect();
+  if (next && cur.bottom > innerHeight + 40 && tops[current + 1] > innerHeight * 0.9) {
+    return scrollBy({ top: Math.min(innerHeight * 0.8, cur.bottom - innerHeight), behavior: reduce ? 'auto' : 'smooth' });
+  }
+  if (prev && cur.top < -40 && cur.top > -innerHeight * 3) {
+    return scrollBy({ top: Math.max(-innerHeight * 0.8, cur.top), behavior: reduce ? 'auto' : 'smooth' });
+  }
+  let target;
+  if (next) target = sections.find((s, i) => tops[i] > 8);
+  else target = [...sections].reverse().find((s) => s.getBoundingClientRect().top < -8);
+  (target || (next ? sections.at(-1) : sections[0])).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+});
+addEventListener('keydown', (e) => {
+  if (e.key === 'f' && !e.metaKey && !e.ctrlKey) {
+    document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  }
+});
+
+/* ── 미래의 원뿔: 코드로 그리는 다이어그램 ──
+   네 원뿔 모두 포스터와 같은 문법: Now 원을 감싸며 뻗어 반투명한 원으로 끝납니다.
+   원본 SVG(에셋1)의 비율 — Now 원 r 40.75, 미래의 원 r 423.34, 중심 사이 1058.9.
+   ‘바람직한’은 캐러셀 원뿔(P4) 이미지 그대로, 이미지 안 Now 중심(12.3%, 12.6%)·거리(폭의 69.3%)는 실측값. */
+(function drawFutures() {
+  const svg = document.getElementById('futures');
+  if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent = svg) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent.append(n);
+    return n;
+  };
+
+  const D = 420;                                  // Now에서 미래까지의 거리 (모두 같음)
+  const now = { x: 70, y: 330, r: D * 40.75 / 1058.9 };
+  const C = { x: now.x + D, y: now.y };           // 세 원뿔이 끝나는 곳
+  const prefAngle = 9;                            // 바람직한 미래는 살짝 비켜서
+  const rad = prefAngle * Math.PI / 180;
+  const P = { x: now.x + D * Math.cos(rad), y: now.y + D * Math.sin(rad), r: D * 423.34 / 1058.9 };
+
+  const outer = (a, b) => {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+    const base = Math.atan2(dy, dx), beta = Math.acos((a.r - b.r) / d);
+    return [base + beta, base - beta].map((t) => ({
+      a: { x: a.x + a.r * Math.cos(t), y: a.y + a.r * Math.sin(t) },
+      b: { x: b.x + b.r * Math.cos(t), y: b.y + b.r * Math.sin(t) },
+    }));
+  };
+  const conePath = (a, b) => {
+    const [t1, t2] = outer(a, b);
+    return `M${t1.a.x},${t1.a.y} L${t1.b.x},${t1.b.y} A${b.r},${b.r} 0 1,0 ${t2.b.x},${t2.b.y} L${t2.a.x},${t2.a.y} A${a.r},${a.r} 0 0,0 ${t1.a.x},${t1.a.y} Z`;
+  };
+
+  const defs = el('defs', {});
+  defs.innerHTML = `
+    <linearGradient id="fc-body" gradientUnits="userSpaceOnUse" x1="${now.x}" y1="0" x2="${C.x}" y2="0">
+      <stop offset="0" stop-color="#5bb9f5" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#9ad5fa" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#d9effd" stop-opacity=".08"/>
+    </linearGradient>
+    <radialGradient id="fc-bubble" cx=".4" cy=".38" r=".65">
+      <stop offset="0" stop-color="#fff" stop-opacity=".75"/>
+      <stop offset=".7" stop-color="#eaf6fe" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#cbe8fc" stop-opacity=".7"/>
+    </radialGradient>
+    <filter id="fc-soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <filter id="fc-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .9 0 0 0 -.35" result="w"/>
+      <feComposite in="w" in2="SourceGraphic" operator="in" result="g"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
+    </filter>`;
+
+  const art = el('g', { filter: 'url(#fc-grain)' });
+  const rings = [
+    { r: 285, ko: '가능한', en: 'Possible', op: .55 },
+    { r: 205, ko: '그럴듯한', en: 'Plausible', op: .75 },
+    { r: 125, ko: '그렇게 될 것 같은', en: 'Probable', op: 1 },
+  ];
+  rings.forEach((g, i) => {
+    const c = { ...C, r: g.r };
+    const grp = el('g', { opacity: g.op }, el('g', { class: 'fc', style: `--d:${i * 0.25}s` }, art));
+    el('path', { d: conePath(now, c), fill: 'url(#fc-body)', filter: 'url(#fc-soft)' }, grp);
+    el('circle', { cx: c.x, cy: c.y, r: c.r, fill: 'url(#fc-bubble)' }, grp);
+    el('circle', { cx: c.x, cy: c.y, r: c.r - 1, fill: 'none', stroke: '#fff', 'stroke-width': 2.5, opacity: .9 }, grp);
+    el('circle', { cx: c.x, cy: c.y, r: c.r + .5, fill: 'none', stroke: '#089cef', 'stroke-opacity': .16 }, grp);
+  });
+
+  // 바람직한: 포스터의 원뿔 이미지
+  const W = D / 0.693, H = W * 2000 / 1962;
+  const pref = el('g', { class: 'fc fc--pref', style: '--d:.9s' });
+  el('image', {
+    href: 'assets/cone-blue-dots.webp', width: W, height: H,
+    transform: `translate(${now.x} ${now.y}) rotate(${prefAngle - 45}) translate(${-W * 0.123} ${-H * 0.1262})`,
+  }, pref);
+  el('text', { x: P.x, y: P.y + 4, 'text-anchor': 'middle', class: 'lab lab-pref' }, pref).textContent = '바람직한';
+  el('text', { x: P.x, y: P.y + 24, 'text-anchor': 'middle', class: 'lab-en lab-pref-en' }, pref).textContent = 'Preferable';
+
+  // 라벨: 각 원의 오른쪽 위 가장자리
+  rings.forEach((g, i) => {
+    const a = -Math.PI * 0.2;
+    const x = C.x + g.r * Math.cos(a) + 14, y = C.y + g.r * Math.sin(a);
+    const t = el('g', { class: 'fc', style: `--d:${0.3 + i * 0.25}s` });
+    el('line', { x1: x - 12, y1: y + 2, x2: x - 2, y2: y - 6, stroke: '#9fb7c7' }, t);
+    el('text', { x, y: y - 12, class: 'lab' }, t).textContent = g.ko;
+    el('text', { x, y: y + 6, class: 'lab-en' }, t).textContent = g.en;
+  });
+
+  // Now
+  el('circle', { cx: now.x, cy: now.y, r: now.r, fill: '#fff', stroke: '#111', 'stroke-opacity': .55 });
+  el('text', { x: now.x, y: now.y - now.r - 12, 'text-anchor': 'middle', class: 'lab-en' }).textContent = 'Now';
+  el('text', { x: C.x, y: 652, 'text-anchor': 'middle', class: 'lab-en' }).textContent = 'Time →';
+
+  new IntersectionObserver((es, o) => {
+    if (es[0].isIntersecting) { svg.classList.add('on'); o.disconnect(); }
+  }, { threshold: 0.3 }).observe(svg);
+})();

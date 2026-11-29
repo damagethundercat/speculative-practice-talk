@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사변적 실천 — 관성 깨기</title>
+<meta name="description" content="사변적 실천 동아리 첫 모임 발표. 키노트 대신 모두가 열 수 있는 웹 위에.">
+<meta property="og:title" content="사변적 실천 — 관성 깨기">
+<meta property="og:description" content="만약 지금과 다르다면? 미래를 예측하는 가장 좋은 방법은 그것을 직접 발명하는 것.">
+<meta name="theme-color" content="#fefefe">
+<link rel="icon" href="assets/orb.webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+  /* 안상수2012 — Adobe Fonts 키트. 키트에 등록된 도메인에서만 불러와집니다. 실패하면 Pretendard로 대체. */
+  (function(d){var config={kitId:'hkg1ren',scriptTimeout:3000,async:true},h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,'')+' wf-inactive';},config.scriptTimeout),tk=d.createElement('script'),f=false,s=d.getElementsByTagName('script')[0],a;h.className+=' wf-loading';tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!='complete'&&a!='loaded')return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)})(document);
+</script>
+</head>
+<body>
+
+<!-- 진행 표시: Now에서 Preferable Future까지 -->
+<nav class="rail" aria-label="섹션 이동">
+  <span class="rail__now">Now</span>
+  <ol class="rail__list"></ol>
+  <span class="rail__future">Preferable<br>Future</span>
+</nav>
+
+<main>
+
+<!-- 00 · 포스터 -->
+<section class="hero" id="poster" data-label="사변적 실천">
+  <div class="stage" role="img" aria-label="사변적 실천, 관성 깨기">
+    <img class="title-blur" src="assets/title-blur.webp" alt="">
+    <img class="title" src="assets/title.webp" alt="">
+    <div class="group">
+      <img class="haze"  src="assets/haze.webp" alt="">
+      <img class="cone"  src="assets/cone.webp" alt="">
+      <!-- 원작과 다른 점: Now의 빛줄기가 흰 테두리에서 끊기지 않고 미래의 원 중심까지 관통합니다 -->
+      <svg class="beam" viewBox="0 0 3689 3727" aria-hidden="true">
+        <defs>
+          <filter id="beam-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="85"/></filter>
+          <radialGradient id="beam-fade" gradientUnits="userSpaceOnUse" cx="2390" cy="2415" r="1276">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".4" stop-color="#fff" stop-opacity=".2"/>
+            <stop offset=".93" stop-color="#fff" stop-opacity="1"/>
+          </radialGradient>
+          <mask id="beam-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="3689" height="3727">
+            <circle cx="2390" cy="2415" r="1268" fill="url(#beam-fade)"/>
+          </mask>
+        </defs>
+        <g mask="url(#beam-mask)">
+          <line x1="130" y1="147" x2="2390" y2="2415" stroke="#3aa6f4" stroke-opacity=".8" stroke-width="240" filter="url(#beam-blur)"/>
+        </g>
+      </svg>
+      <img class="orb o1" src="assets/orb.webp" alt="">
+      <img class="orb o2" src="assets/orb.webp" alt="">
+      <img class="orb o3" src="assets/orb.webp" alt="">
+      <img class="arc"   src="assets/arc.webp" alt="">
+      <img class="lbl-now"  src="assets/label-now.webp" alt="">
+      <img class="lbl-time" src="assets/label-time.webp" alt="">
+      <img class="gw-blur" src="assets/gwanseong-blur.webp" alt="">
+      <img class="gw"    src="assets/gwanseong.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- 01 · Now -->
+<section class="sec" id="now" data-label="Now">
+  <div class="wrap">
+    <h2 class="kicker"><i></i>Now</h2>
+    <p class="big">오늘의 발표는<br>키노트가 아닙니다.</p>
+    <p class="body">지금 손에 든 폰으로 이 주소를 열어 보세요. 앞으로 넘기든, 뒤로 돌아가든, 소스 코드를 열어 보든 자유입니다. 발표자만 넘길 수 있는 슬라이드 대신, 모두가 같은 자리에 서는 웹 위에서 시작합니다.</p>
+    <p class="url"><span id="here">damagethundercat.github.io/speculative-practice-talk</span></p>
+
+    <figure class="quote">
+      <blockquote lang="en">“This is for everyone.”</blockquote>
+      <p class="ko">“이것은 모두를 위한 것이다.”</p>
+      <figcaption>Tim Berners-Lee · 월드 와이드 웹 창시자 · 2012 런던 올림픽 개막식</figcaption>
+    </figure>
+    <p class="note">웹을 만든 사람은 특허를 내지 않았습니다. 1993년, CERN은 웹 기술을 누구나 쓸 수 있도록 공개했습니다.</p>
+  </div>
+</section>
+
+<!-- 02 · 사변 -->
+<section class="sec" id="speculate" data-label="사변">
+  <img class="deco deco--pale" src="assets/cone-pale.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="kicker"><i></i>사변</h2>
+    <p class="big">만약 지금과<br>다르다면?</p>
+    <p class="body"><b>사변(思辨)</b>은 눈앞에 주어진 것을 당연하게 받아들이지 않고, 그 이면의 전제와 다른 가능성을 생각해 보는 일입니다. 던(Dunne)과 라비(Raby)는 이것을 디자인의 방법으로 삼았습니다. 문제를 푸는 디자인이 아니라, <em>질문을 만드는</em> 디자인.</p>
+    <ul class="chips">
+      <li>키오스크의 지금 형태는 효율적일까?</li>
+      <li>책을 만들 때 반드시 인디자인을 써야 할까?</li>
+      <li>시험은 개인의 능력을 평가하는 데 꼭 필요할까?</li>
+      <li>영상을 만들 때 반드시 편집 프로그램이 필요할까?</li>
+      <li>웹사이트를 만들 때 반드시 코드 에디터가 필요할까?</li>
+      <li>창작의 결과물은 반드시 인간을 대상으로 해야 할까?</li>
+    </ul>
+    <p class="cite">Anthony Dunne &amp; Fiona Raby, 『스펙큘러티브 디자인, 모든 것을 사변하기』</p>
+  </div>
+</section>
+
+<!-- 03 · 미래의 원뿔 -->
+<section class="sec" id="cone" data-label="미래의 원뿔">
+  <div class="wrap wrap--wide">
+    <h2 class="kicker"><i></i>미래의 원뿔</h2>
+    <p class="big big--m">가능성은<br>원뿔처럼 넓어집니다.</p>
+    <div class="diagram">
+      <svg id="futures" viewBox="0 0 1000 660" role="img" aria-label="미래의 원뿔: 지금에서 시작해 가능한, 그럴듯한, 그렇게 될 것 같은 미래로 넓어지고, 바람직한 미래가 그 사이에 걸쳐 있다"></svg>
+    </div>
+    <div class="cols">
+      <p class="body">지금(Now)에서 시간이 흐를수록 미래는 넓어집니다. 가장 바깥은 <b>가능한</b> 미래, 그 안에 <b>그럴듯한</b> 미래, 가장 안쪽에 <b>그렇게 될 것 같은</b> 미래.</p>
+      <p class="body">사변적 디자인이 바라보는 건 <b class="blue">바람직한(Preferable)</b> 미래입니다. 그리고 계속 되묻습니다. <em>누구에게</em> 바람직한가?</p>
+    </div>
+    <p class="cite">미래학자 스튜어트 캔디(Stuart Candy)의 ‘미래 원뿔’을 던 &amp; 라비가 고쳐 그린 다이어그램. 포스터의 원뿔도 여기서 왔습니다.</p>
+  </div>
+</section>
+
+<!-- 04 · 발명 -->
+<section class="sec sec--center" id="invent" data-label="발명">
+  <img class="deco deco--dots" src="assets/cone-blue-dots.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="kicker"><i></i>예측 대신 발명</h2>
+    <figure class="quote quote--hero">
+      <blockquote lang="en">“The best way to predict the future is to invent it.”</blockquote>
+      <p class="ko">“미래를 예측하는 가장 좋은 방법은<br>그것을 직접 발명하는 것이다.”</p>
+      <figcaption>Alan Kay · GUI와 객체지향 프로그래밍의 선구자 · 1971, Xerox PARC</figcaption>
+    </figure>
+    <p class="body">던 &amp; 라비도 사변적 디자인은 미래를 예측하는 일이 아니라고 말합니다. 엔지니어와 디자이너가 서로 반대편에서 출발해 같은 곳에 닿은 셈입니다.</p>
+    <p class="big big--s">미래는 맞히는 것이 아니라<br><span class="blue">만드는 것</span>.</p>
+  </div>
+</section>
+
+<!-- 05 · 열어두기 -->
+<section class="sec" id="open" data-label="열어두기">
+  <div class="wrap wrap--wide">
+    <h2 class="kicker"><i></i>열어두기</h2>
+    <p class="big">블랙박스 대신,<br>레시피를.</p>
+    <div class="quotes2">
+      <figure class="quote">
+        <blockquote lang="en">“Think of ‘free’ as in ‘free speech,’ not as in ‘free beer.’”</blockquote>
+        <p class="ko">“자유 소프트웨어의 ‘자유’는 ‘공짜 맥주’가 아니라 ‘표현의 자유’로 이해해야 한다.”</p>
+        <figcaption>Richard Stallman · GNU 프로젝트 창시자</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote lang="en">“Every good work of software starts by scratching a developer’s personal itch.”</blockquote>
+        <p class="ko">“모든 훌륭한 소프트웨어는 개발자 개인의 가려운 곳을 긁는 것에서 시작한다.”</p>
+        <figcaption>Eric S. Raymond · 『성당과 시장』 · 1997</figcaption>
+      </figure>
+    </div>
+    <p class="body">오픈소스는 개발자만의 문화가 아닙니다. 창작자에게도 그대로 들어맞는 태도입니다. 거칠고 불완전해도 도구와 레시피와 코드를 열어 두면, 누군가 그것을 이어받아 자기 문제의식을 덧붙입니다.</p>
+    <dl class="verbs">
+      <div><dt>Fork <span>포크</span></dt><dd>남의 질문에서 갈라져 나와 내 질문으로.</dd></div>
+      <div><dt>Remix <span>리믹스</span></dt><dd>섞고, 바꾸고, 다시 내놓기.</dd></div>
+      <div><dt>Issue <span>이슈</span></dt><dd>지적은 공격이 아니라 기여.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 06 · 지금 -->
+<section class="sec" id="today" data-label="지금">
+  <img class="deco deco--pale deco--right" src="assets/cone-pale.webp" alt="" loading="lazy">
+  <div class="wrap wrap--wide">
+    <h2 class="kicker"><i></i>지금</h2>
+    <p class="big big--m">가장 뜨거운 프로그래밍 언어는<br><span class="blue">한국어</span>입니다.</p>
+    <div class="quotes2">
+      <figure class="quote">
+        <blockquote lang="en">“The hottest new programming language is English.”</blockquote>
+        <p class="ko">“지금 가장 뜨거운 새 프로그래밍 언어는 영어(자연어)다.”</p>
+        <figcaption>Andrej Karpathy · OpenAI 창립 멤버, 전 Tesla AI 디렉터 · 2023</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote lang="en">“There’s a new kind of coding I call ‘vibe coding’, where you fully give in to the vibes, embrace exponentials, and forget that the code even exists.”</blockquote>
+        <p class="ko">“나는 이것을 ‘바이브 코딩’이라 부른다. 감각에 완전히 몸을 맡기고, 기하급수적 발전을 받아들이고, 코드가 존재한다는 사실조차 잊는 새로운 코딩.”</p>
+        <figcaption>Andrej Karpathy · 2025</figcaption>
+      </figure>
+    </div>
+    <p class="body">5년 전이라면, 몇 분짜리 발표를 웹으로 만들겠다는 말에 도와줄 프로그래머가 몇이나 있었을까요. 지금은 대화로 만듭니다. 코드를 몰라도 창작자가 오픈소스 생태계에 직접 도구를 던질 수 있게 되었습니다.</p>
+    <ol class="chain">
+      <li>컴퓨터 화면에서 볼 수 있는 모든 것은 <b>코드</b>로 만들 수 있다.</li>
+      <li>코드로 만들 수 있는 것은 <b>인공지능</b>이 만들 수 있다.</li>
+      <li>인공지능이 만들 수 없는 것은 <b>다음 세대의 인공지능</b>이 만들 것이다.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 07 · 4주 -->
+<section class="sec" id="weeks" data-label="앞으로 4주">
+  <div class="wrap wrap--wide">
+    <h2 class="kicker"><i></i>앞으로 4주</h2>
+    <p class="big">관성 깨기</p>
+    <ol class="rules">
+      <li><span>01</span><p>당연한 것에 <b>“왜?”</b>를 붙입니다.</p></li>
+      <li><span>02</span><p>완성보다 <b>실험</b>, 정답보다 <b>가설</b>.</p></li>
+      <li><span>03</span><p>만든 것은 <b>엽니다</b>. 결과물뿐 아니라 과정과 레시피까지.</p></li>
+      <li><span>04</span><p>서로의 질문을 <b>포크</b>합니다. 비판적인 피드백은 기여입니다.</p></li>
+    </ol>
+    <ul class="schedule">
+      <li><span>1주 차</span>11/29 일</li>
+      <li><span>2주 차</span>12/6 일</li>
+      <li><span>3주 차</span>12/13 일</li>
+      <li><span>4주 차</span>12/20 일</li>
+    </ul>
+    <p class="note">매주 일요일 17:00–19:00 · 결과물의 형식은 자유. 웹, 앱, 출판물, 영상, 오브젝트, 새로운 시스템이나 경험.</p>
+  </div>
+</section>
+
+<!-- 08 · Preferable Future -->
+<section class="sec sec--future" id="future" data-label="Preferable Future">
+  <img class="deco deco--future" src="assets/cone-blue.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="kicker kicker--light"><i></i>Preferable Future</h2>
+    <p class="big">이 페이지도<br>열려 있습니다.</p>
+    <p class="body">소스 코드와 에셋을 모두 공개합니다. 마음껏 포크해서, 여러분의 첫 번째 사변을 시작해 보세요.</p>
+    <p class="actions">
+      <a class="btn" href="https://github.com/damagethundercat/speculative-practice-talk">소스 보기 ↗</a>
+      <a class="btn btn--ghost" href="https://github.com/damagethundercat/speculative-practice-talk/fork">포크하기 ↗</a>
+    </p>
+    <p class="colophon">사변적 실천 · 동아리장 현 · 김용규<br>Claude Code와 대화하며 만들었습니다 · 안상수2012, Pretendard, IBM Plex Mono</p>
+  </div>
+</section>
+
+</main>
+<script src="main.js"></script>
+</body>
+</html>
