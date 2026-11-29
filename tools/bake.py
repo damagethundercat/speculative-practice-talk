@@ -21,9 +21,32 @@ SO, OUT, D = sys.argv[1:4]
 psd = PSDImage.open(D + '/Poster.psd')
 
 tex = np.asarray(Image.open(SO + '/Poster_17_img0001_render.png').convert('RGBA')).astype(np.float32) / 255
+
+
+def trim_edges(t, margin=40):
+    """스캔 가장자리의 밝은 흰 띠(종이 밖, 위 ≈110줄·아래 ≈100줄·오른쪽 ≈450열)를 잘라냄.
+    그대로 거울 반사하면 그 띠가 원뿔 위에 흰 가로줄로 입혀짐(세로 화면에서 원 아래쪽)."""
+    lum = t[..., :3].mean(-1)
+    h, w = lum.shape
+    rows = lum[:, w // 4:3 * w // 4].mean(1)
+    cols = lum[h // 4:3 * h // 4].mean(0)
+    lim = np.median(lum) * 2.5
+
+    def inner(v):
+        a, b = 0, len(v)
+        while a < len(v) // 4 and v[a] > lim: a += 1
+        while b > len(v) * 3 // 4 and v[b - 1] > lim: b -= 1
+        return (a + margin if a else 0), (b - margin if b < len(v) else b)
+    y0, y1 = inner(rows)
+    x0, x1 = inner(cols)
+    return t[y0:y1, x0:x1], x0, y0
+
+
+tex, cut_x, cut_y = trim_edges(tex)
 PAD = 700
 tex = np.pad(tex, ((PAD, PAD), (PAD, PAD), (0, 0)), mode='reflect')  # 스캔이 짧은 곳은 거울처럼 이어 붙임
-TX, TY = -4483 - PAD, -1987 - PAD  # img0001 레이어의 포스터상 위치
+TX, TY = -4483 + cut_x - PAD, -1987 + cut_y - PAD  # img0001 레이어의 포스터상 위치 (잘라낸 만큼 보정)
+print('scan trimmed to', tex.shape[1] - 2 * PAD, tex.shape[0] - 2 * PAD, 'offset', cut_x, cut_y)
 th, tw = tex.shape[:2]
 tsrc = tex[..., :3] * tex[..., 3:4]  # 투명한 곳은 효과 없음
 

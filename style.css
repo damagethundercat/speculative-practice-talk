@@ -39,7 +39,8 @@ em { font-style: normal; box-shadow: inset 0 -.42em 0 rgba(8, 156, 239, .18); }
    포스터 레이어를 ‘원뿔 그룹’ 좌표(원뿔 스마트 오브젝트 3689×3727 기준 %)로 묶고,
    가로/세로 화면마다 그룹과 제목의 배치만 다시 짭니다. 단위 --u는 화면에 맞춰 줄어드는 가상 격자.
    스캔 텍스처(스크린 블렌드)는 원본 위치 그대로 각 레이어에 미리 입혀 두었습니다.
-   흰 바탕 위 스크린은 레이어별로 나눠 입혀도 결과가 같고, 원 안을 관통하는 빛줄기도 이 텍스처가 만듭니다. */
+   흰 바탕 위 스크린은 레이어별로 나눠 입혀도 결과가 같습니다.
+   원 안을 관통하는 빛줄기(.beam)는 PSD가 아니라 모션 포스터 코드의 레이어입니다(최종 export P1.png = 그 코드 렌더). */
 .hero {
   position: relative;
   height: 100svh;
@@ -87,7 +88,7 @@ em { font-style: normal; box-shadow: inset 0 -.42em 0 rgba(8, 156, 239, .18); }
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, #000 95%, transparent), linear-gradient(to bottom, #000 95%, transparent);
   mask-composite: intersect; }
-.beam     { position: absolute; left: 0; top: 0; width: 100%; height: auto; overflow: visible; mix-blend-mode: multiply; pointer-events: none; transform-origin: 3.9% 3.3%; }
+.beam     { left: 0; top: 0; width: 100%; transform-origin: 3.9% 3.3%; }
 .o1       { left: 35.81%; top: 61.26%; width: 11.33%; }
 .o2       { left: 59.09%; top: 73.97%; width: 8.81%; }
 .o3       { left: 71.73%; top: 52.94%; width: 5.80%; }

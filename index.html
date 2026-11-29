@@ -39,23 +39,9 @@
     <div class="group">
       <img class="haze"  src="assets/haze.webp" alt="">
       <img class="cone"  src="assets/cone.webp" alt="">
-      <!-- 원작과 다른 점: Now의 빛줄기가 흰 테두리에서 끊기지 않고 미래의 원 중심까지 관통합니다 -->
-      <svg class="beam" viewBox="0 0 3689 3727" aria-hidden="true">
-        <defs>
-          <filter id="beam-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="85"/></filter>
-          <radialGradient id="beam-fade" gradientUnits="userSpaceOnUse" cx="2390" cy="2415" r="1276">
-            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-            <stop offset=".4" stop-color="#fff" stop-opacity=".2"/>
-            <stop offset=".93" stop-color="#fff" stop-opacity="1"/>
-          </radialGradient>
-          <mask id="beam-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="3689" height="3727">
-            <circle cx="2390" cy="2415" r="1268" fill="url(#beam-fade)"/>
-          </mask>
-        </defs>
-        <g mask="url(#beam-mask)">
-          <line x1="130" y1="147" x2="2390" y2="2415" stroke="#3aa6f4" stroke-opacity=".8" stroke-width="240" filter="url(#beam-blur)"/>
-        </g>
-      </svg>
+      <!-- 미래의 원 안으로 이어지는 빛줄기: PSD에는 없고 모션 포스터(poster-v4) 코드에만 있는 레이어.
+           최종 export(P1.png)가 그 코드 렌더라서, 같은 코드에서 원뿔 박스(3689×3727) 크기로 뽑아 스캔 텍스처까지 입혔습니다 -->
+      <img class="beam"  src="assets/beam.webp" alt="">
       <img class="orb o1" src="assets/orb.webp" alt="">
       <img class="orb o2" src="assets/orb.webp" alt="">
       <img class="orb o3" src="assets/orb.webp" alt="">
