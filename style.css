@@ -17,7 +17,9 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* 섹션 단위 이동은 main.js의 ‘한 번 밀면 한 섹션’이 맡습니다 (휠·트랙패드·터치·키보드 모두 같은 동작).
+   CSS 스크롤 스냅은 브라우저·입력 장치마다 판정이 달라서 쓰지 않습니다. */
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
 body {
   margin: 0;
   background: var(--bg);

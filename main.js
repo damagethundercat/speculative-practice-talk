@@ -70,26 +70,99 @@ addEventListener('scroll', () => {
 addEventListener('resize', onScroll);
 onScroll();
 
-/* ── 발표용 키보드: ↓ / Space / PageDown 다음, ↑ / Shift+Space / PageUp 이전 ── */
+/* ── 한 번 밀면 한 섹션: 휠 · 트랙패드 · 터치 · 키보드 모두 같은 동작 ──
+   브라우저 기본 스크롤 스냅은 기기마다 판정이 달라서, 입력을 직접 받아 같은 애니메이션으로 옮깁니다.
+   - 화면보다 많이 긴 섹션은 그 안에서 한 화면씩 먼저 내려갑니다
+   - 트랙패드 관성(손을 뗀 뒤에도 이어지는 휠 이벤트)이 끝날 때까지 다음 입력을 받지 않습니다 */
+const DURATION = reduce ? 0 : 700;
+const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+let animating = false;
+let quietUntil = 0;              // 이 시각 전의 휠 이벤트는 관성으로 보고 무시
+
+function animateTo(y) {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  y = Math.max(0, Math.min(max, Math.round(y)));
+  const from = scrollY, dist = y - from;
+  if (Math.abs(dist) < 2) return;
+  if (!DURATION) { scrollTo(0, y); return; }
+  animating = true;
+  const t0 = performance.now();
+  (function step(now) {
+    const t = Math.min(1, (now - t0) / DURATION);
+    scrollTo(0, from + dist * ease(t));
+    if (t < 1) requestAnimationFrame(step);
+    else { animating = false; quietUntil = Math.max(quietUntil, performance.now() + 120); }
+  })(t0);
+}
+
+function go(dir) {
+  const vh = innerHeight, slack = vh * 0.15;   // 이 정도 넘치는 건 여백으로 보고 바로 다음 섹션으로
+  const tops = sections.map((s) => s.offsetTop);
+  const y = scrollY;
+  let i = 0;
+  tops.forEach((t, k) => { if (t <= y + 4) i = k; });
+  const cur = sections[i], bottom = tops[i] + cur.offsetHeight;
+  if (dir > 0) {
+    if (bottom - (y + vh) > slack) return animateTo(Math.min(y + vh * 0.8, bottom - vh));
+    if (i + 1 < sections.length) return animateTo(tops[i + 1]);
+    return animateTo(bottom - vh);
+  }
+  if (y - tops[i] > slack) return animateTo(Math.max(y - vh * 0.8, tops[i]));
+  if (y > tops[i] + 4) return animateTo(tops[i]);
+  if (i > 0) {
+    const prevTop = tops[i - 1], prevH = sections[i - 1].offsetHeight;
+    return animateTo(prevH - vh > slack ? prevTop + prevH - vh : prevTop);   // 긴 섹션은 끝부분으로 돌아감
+  }
+}
+
+// 휠 · 트랙패드
+let acc = 0;
+addEventListener('wheel', (e) => {
+  if (e.ctrlKey) return;                      // 핀치 줌은 그대로
+  e.preventDefault();
+  const now = performance.now();
+  if (animating || now < quietUntil) { quietUntil = now + 160; acc = 0; return; }
+  const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+  acc += d;
+  if (Math.abs(acc) >= 24) { go(Math.sign(acc)); acc = 0; quietUntil = now + 160; }
+}, { passive: false });
+
+// 터치 (폰·태블릿)
+let touchY = null, touchT = 0;
+addEventListener('touchstart', (e) => {
+  if (e.touches.length !== 1) { touchY = null; return; }
+  touchY = e.touches[0].clientY; touchT = performance.now();
+}, { passive: true });
+addEventListener('touchmove', (e) => {
+  if (touchY !== null && e.touches.length === 1) e.preventDefault();   // 두 손가락 줌은 그대로
+}, { passive: false });
+addEventListener('touchend', (e) => {
+  if (touchY === null) return;
+  const dy = touchY - e.changedTouches[0].clientY;
+  touchY = null;
+  if (animating || Math.abs(dy) < 30) return;
+  go(Math.sign(dy));
+}, { passive: true });
+
+// 발표용 키보드: ↓ / Space / PageDown / → 다음, ↑ / Shift+Space / PageUp / ← 이전
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
   const next = ['ArrowDown', 'PageDown', 'ArrowRight'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
   const prev = ['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+  if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); return animateTo(e.key === 'Home' ? 0 : document.documentElement.scrollHeight); }
   if (!next && !prev) return;
   e.preventDefault();
-  const tops = sections.map((s) => s.getBoundingClientRect().top);
-  // 화면보다 긴 섹션은 섹션 안에서 한 화면씩 먼저 내려갑니다
-  const cur = sections[current].getBoundingClientRect();
-  if (next && cur.bottom > innerHeight + 40 && tops[current + 1] > innerHeight * 0.9) {
-    return scrollBy({ top: Math.min(innerHeight * 0.8, cur.bottom - innerHeight), behavior: reduce ? 'auto' : 'smooth' });
-  }
-  if (prev && cur.top < -40 && cur.top > -innerHeight * 3) {
-    return scrollBy({ top: Math.max(-innerHeight * 0.8, cur.top), behavior: reduce ? 'auto' : 'smooth' });
-  }
-  let target;
-  if (next) target = sections.find((s, i) => tops[i] > 8);
-  else target = [...sections].reverse().find((s) => s.getBoundingClientRect().top < -8);
-  (target || (next ? sections.at(-1) : sections[0])).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  if (!animating) go(next ? 1 : -1);
+});
+
+// 레일 링크 등 페이지 안 링크도 같은 애니메이션으로
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const t = document.querySelector(a.getAttribute('href'));
+  if (!t) return;
+  e.preventDefault();
+  animateTo(t.offsetTop);
 });
 addEventListener('keydown', (e) => {
   if (e.key === 'f' && !e.metaKey && !e.ctrlKey) {
