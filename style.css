@@ -12,7 +12,7 @@
   --line: rgba(0, 0, 0, .12);
   --display: "agahnsangsoo2012", "AGahnsangsoo2012 B", "Pretendard Variable", Pretendard, sans-serif;
   --text: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, ui-monospace, monospace;   /* 한글은 고정폭 대신 Pretendard로 (띄엄띄엄 보이던 문제) */
   --gutter: clamp(16px, 5vw, 72px);
 }
 
@@ -257,7 +257,7 @@ main { overflow-x: clip; }
 .rules li { display: grid; grid-template-columns: 3.2em 1fr; align-items: baseline; padding: .9em 0; border-top: 1px solid var(--line); }
 .rules li:last-child { border-bottom: 1px solid var(--line); }
 .rules span { font: 500 .8em var(--mono); color: var(--blue); }
-.rules p { margin: 0; font-size: clamp(19px, 2vw, 30px); line-height: 1.4; letter-spacing: -.01em; }
+.rules p { margin: 0; font-size: clamp(17px, 1.6vw, 24px); line-height: 1.5; letter-spacing: -.01em; }
 .schedule { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .schedule li {
   position: relative;
@@ -338,7 +338,11 @@ main { overflow-x: clip; }
 .rail.light .rail__list a.on { color: #fff; }
 .rail.light .rail__list a.on::before { background: #fff; border-color: #fff; box-shadow: 0 0 10px #fff; }
 .rail.hide { opacity: 0; pointer-events: none; }
-@media (max-width: 900px) { .rail { display: none; } }
+@media (max-width: 900px) {
+  .rail { display: none; }
+  /* 레일을 피하려던 왼쪽 여백은 레일이 없는 화면에선 빼서 좌우를 맞춤 (폰에서 오른쪽으로 쏠려 보이던 문제) */
+  .wrap { margin-left: 0; }
+}
 
 /* 모바일 진행 막대 */
 .progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--blue); z-index: 11; box-shadow: 0 0 8px var(--blue); }
